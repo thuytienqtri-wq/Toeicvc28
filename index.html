@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEIC Word Scramble - Topic 28</title>
+    <style>
+        :root { --primary: #0891b2; --secondary: #22d3ee; --success: #10b981; --danger: #ef4444; --warning: #f59e0b; --bg: #ecfeff; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; justify-content: center; padding: 20px; }
+        .game-card { background: white; width: 100%; max-width: 500px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); padding: 30px; text-align: center; }
+        .progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 10px; margin-bottom: 20px; overflow: hidden; }
+        #progress { height: 100%; background: var(--primary); width: 0%; transition: 0.3s; }
+        .scrambled-word { font-size: 32px; font-weight: 800; color: var(--primary); letter-spacing: 5px; margin: 20px 0; text-transform: uppercase; background: #f0fdfa; padding: 15px; border-radius: 10px; border: 2px dashed var(--secondary); }
+        .hint { color: #64748b; font-style: italic; margin-bottom: 10px; font-size: 14px; }
+        .meaning { font-size: 20px; font-weight: 600; color: #1e293b; margin-bottom: 20px; }
+        input { width: 100%; padding: 15px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 18px; text-align: center; margin-bottom: 15px; outline: none; transition: 0.2s; }
+        input:focus { border-color: var(--secondary); }
+        .btn-check { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .message { margin-top: 15px; font-weight: bold; min-height: 48px; line-height: 1.4; }
+        .correct { color: var(--success); }
+        .wrong { color: var(--danger); }
+        .info { color: var(--warning); }
+    </style>
+</head>
+<body>
+
+<div class="game-card" id="game-container">
+    <div class="progress-bar"><div id="progress"></div></div>
+    <div class="hint" id="pos-hint">LOẠI TỪ</div>
+    <div class="meaning" id="vietnamese-meaning">NGHĨA TIẾNG VIỆT</div>
+    <div class="scrambled-word" id="scrambled">WORD</div>
+    
+    <input type="text" id="user-input" placeholder="Nhập đáp án..." autocomplete="off">
+    <button class="btn-check" id="check-btn" onclick="checkAnswer()">KIỂM TRA</button>
+    <div class="message" id="message"></div>
+    
+    <div style="margin-top: 20px; display: flex; justify-content: space-between; color: #94a3b8; font-size: 13px;">
+        <span>Câu: <span id="current-idx">1</span>/12</span>
+        <span>Điểm: <span id="score">0</span></span>
+    </div>
+</div>
+
+<script>
+    const topic28Data = [
+        { w: "Brand", m: "Thương hiệu, nhãn hàng", p: "Noun" },
+        { w: "Conform", m: "Tuân thủ, làm cho phù hợp", p: "Verb" },
+        { w: "Defect", m: "Lỗi, khuyết điểm", p: "Noun" },
+        { w: "Enhance", m: "Nâng cao, tăng cường", p: "Verb" },
+        { w: "Garment", m: "Quần áo, may mặc", p: "Noun" },
+        { w: "Inspect", m: "Kiểm tra, thanh tra", p: "Verb" },
+        { w: "Perceptive", m: "Nhạy bén, sâu sắc", p: "Adjective" },
+        { w: "Repel", m: "Đẩy lùi, chống lại", p: "Verb" },
+        { w: "Take back", m: "Nhận lại, thu hồi", p: "Verb Phrase" },
+        { w: "Throw out", m: "Vứt bỏ, loại bỏ", p: "Verb Phrase" },
+        { w: "Uniform", m: "Đồng đều, không thay đổi", p: "Adjective" },
+        { w: "Wrinkle", m: "Vết nhăn, nếp gấp", p: "Noun" }
+    ];
+
+    let currentIdx = 0;
+    let score =
